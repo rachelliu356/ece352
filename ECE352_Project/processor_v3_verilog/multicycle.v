@@ -65,6 +65,8 @@ wire  	[7:0] T0wire, T1wire, T2wire, T3wire;
 // wires for MemIn
 wire  	[7:0] MemInwire;
 wire  	MemIn;
+// wire for modifying R2
+wire  	R2Sel;
 
 
 // ------------------------ Input Assignment ------------------------ //
@@ -231,6 +233,11 @@ mux2to1_8bit 		T2_mux(
 mux2to1_8bit 		T3_mux(
 	.data0x(X1wire[7:0] + X2wire[7:0]),.data1x(MEMwire),
 	.sel(VoutSel),.result(T3wire)
+);
+
+mux2to1_8bit 		R2_mux(
+	.data0x(RFout2wire),.data1x(R2wire + 8'b1),
+	.sel(R2Sel),.result(R2wire)
 );
 
 mux5to1_8bit 		ALU2_mux(
