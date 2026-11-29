@@ -52,6 +52,20 @@ wire	Nwire, Zwire;
 reg		N, Z;
 wire  	reset_counter_flag, stop_counter_flag; // add flags to reset and stop the counter, flags are output signals of control FSM (wires)
 reg  	[15:0] perf_counter; // 16 bit performance counter register
+// wires for VRF block
+wire  	VRFWrite;
+wire  	[31:0] VRFout1wire, VRFout2wire
+wire	[31:0] vreg0, vreg1, vreg2, vreg3, VRegWire;
+// wires for X1 and X2
+wire 	X1Load, X2Load;
+wire 	[31:0] X1wire, X2wire;
+// wires for T0 - T3
+wire  	VoutSel T0Ld, T1Ld, T2Ld, T3Ld;
+wire  	[7:0] T0wire, T1wire, T2wire, T3wire;
+// wires for MemIn
+wire  	[7:0] MemInwire;
+wire  	MemIn;
+
 
 // ------------------------ Input Assignment ------------------------ //
 assign	clock = KEY[1];
@@ -97,7 +111,7 @@ FSM		Control(
 
 memory	DataMem(
 	.MemRead(MemRead),.wren(MemWrite),.clock(clock),
-	.address(AddrWire),.data(R1wire),.q(MEMwire)
+	.address(AddrWire),.data(MemInwire),.q(MEMwire)
 );
 
 ALU		ALU(
@@ -110,6 +124,13 @@ RF		RF_block(
 	.dataw(RegWire),.reg1(R1_in),.reg2(IR[5:4]),
 	.regw(R1_in),.data1(RFout1wire),.data2(RFout2wire),
 	.r0(reg0),.r1(reg1),.r2(reg2),.r3(reg3)
+);
+
+VRF		VRF_block(
+	.clock(clock),.reset(reset),.VRFWrite(VRFWrite),
+	.vdataw(VRegWire),.vreg1(IR[7:6]),.vreg2(IR[5:4]),
+	.vregw(IR[7:6]),.vdata1(VRFout1wire),.vdata2(VRFout2wire),
+	.v0(vreg0),.v1(vreg1),.v2(vreg2),.v3(vreg3)
 );
 
 register_8bit	IR_reg(
@@ -142,6 +163,36 @@ register_8bit	ALUOut_reg(
 	.data(ALUwire),.q(ALUOut)
 );
 
+register_8bit	T0(
+	.clock(clock),.aclr(reset),.enable(T0Ld),
+	.data(T0wire),.q(VRegwire[32:24])
+);
+
+register_8bit	T1(
+	.clock(clock),.aclr(reset),.enable(T1Ld),
+	.data(T1wire),.q(VRegwire[23:16])
+);
+
+register_8bit	T2(
+	.clock(clock),.aclr(reset),.enable(T2Ld),
+	.data(T2wire),.q(VRegwire[15:8])
+);
+
+register_8bit	T3(
+	.clock(clock),.aclr(reset),.enable(T3Ld),
+	.data(T3wire),.q(VRegwire[7:0])
+);
+
+register_4x8bit X1(
+	.clock(clock),.aclr(reset),.enable(X1Load),
+	.data(VRFout1wire),.q(X1wire)
+);
+
+register_4x8bit X2(
+	.clock(clock),.aclr(reset),.enable(X2Load),
+	.data(VRFout2wire),.q(X2wire)
+);
+
 mux2to1_2bit		R1Sel_mux(
 	.data0x(IR[7:6]),.data1x(constant[1:0]),
 	.sel(R1Sel),.result(R1_in)
@@ -162,9 +213,34 @@ mux2to1_8bit 		ALU1_mux(
 	.sel(ALU1),.result(ALU1wire)
 );
 
+mux2to1_8bit 		T0_mux(
+	.data0x(X1wire[32:24] + X2wire[32:24]),.data1x(MEMwire),
+	.sel(VoutSel),.result(T0wire)
+);
+
+mux2to1_8bit 		T1_mux(
+	.data0x(X1wire[23:16] + X2wire[32:16]),.data1x(MEMwire),
+	.sel(VoutSel),.result(T1wire)
+);
+
+mux2to1_8bit 		T2_mux(
+	.data0x(X1wire[15:8] + X2wire[15:8]),.data1x(MEMwire),
+	.sel(VoutSel),.result(T2wire)
+);
+
+mux2to1_8bit 		T3_mux(
+	.data0x(X1wire[7:0] + X2wire[7:0]),.data1x(MEMwire),
+	.sel(VoutSel),.result(T3wire)
+);
+
 mux5to1_8bit 		ALU2_mux(
 	.data0x(R2wire),.data1x(constant),.data2x(SE4wire),
 	.data3x(ZE5wire),.data4x(ZE3wire),.sel(ALU2),.result(ALU2wire)
+);
+
+mux5to1_8bit 		MemIn_mux(
+	.data0x(X1wire[32:24]),.data1x(X1wire[23:16]),.data2x(X1wire[15:8]),
+	.data3x(X1wire[7:0]),.data4x(R1wire),.sel(MemIn),.result(MemInwire)
 );
 
 sExtend		SE4(.in(IR[7:4]),.out(SE4wire));
