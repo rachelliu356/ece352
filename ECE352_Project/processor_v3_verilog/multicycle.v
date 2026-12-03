@@ -62,16 +62,19 @@ wire 	[31:0] X1wire, X2wire;
 // wires for T0 - T3
 wire  	VoutSel T0Ld, T1Ld, T2Ld, T3Ld;
 wire  	[7:0] T0wire, T1wire, T2wire, T3wire;
+wire   	[7:0] T0Adderwire, T1Adderwire, T2Adderwire, T3Adderwire;
 // wires for MemIn
 wire  	[7:0] MemInwire;
 wire  	MemIn;
-// wire for modifying R2
+// wires for modifying R2
 wire  	R2Sel;
+wire  	[7:0]  Onewire;
 
 
 // ------------------------ Input Assignment ------------------------ //
 assign	clock = KEY[1];
 assign	reset =  ~KEY[0]; // KEY is active high
+assign  Onewire = 8'b1;
 
 
 // ------------------- DE2 compatible HEX display ------------------- //
@@ -216,27 +219,27 @@ mux2to1_8bit 		ALU1_mux(
 );
 
 mux2to1_8bit 		T0_mux(
-	.data0x(X1wire[32:24] + X2wire[32:24]),.data1x(MEMwire),
+	.data0x(T0Adderwire),.data1x(MEMwire),
 	.sel(VoutSel),.result(T0wire)
 );
 
 mux2to1_8bit 		T1_mux(
-	.data0x(X1wire[23:16] + X2wire[32:16]),.data1x(MEMwire),
+	.data0x(T1Adderwire),.data1x(MEMwire),
 	.sel(VoutSel),.result(T1wire)
 );
 
 mux2to1_8bit 		T2_mux(
-	.data0x(X1wire[15:8] + X2wire[15:8]),.data1x(MEMwire),
+	.data0x(T2Adderwire),.data1x(MEMwire),
 	.sel(VoutSel),.result(T2wire)
 );
 
 mux2to1_8bit 		T3_mux(
-	.data0x(X1wire[7:0] + X2wire[7:0]),.data1x(MEMwire),
+	.data0x(T3Adderwire),.data1x(MEMwire),
 	.sel(VoutSel),.result(T3wire)
 );
 
 mux2to1_8bit 		R2_mux(
-	.data0x(RFout2wire),.data1x(R2wire + 8'b1),
+	.data0x(RFout2wire),.data1x(R2Adderwire),
 	.sel(R2Sel),.result(R2wire)
 );
 
@@ -248,6 +251,26 @@ mux5to1_8bit 		ALU2_mux(
 mux5to1_8bit 		MemIn_mux(
 	.data0x(X1wire[32:24]),.data1x(X1wire[23:16]),.data2x(X1wire[15:8]),
 	.data3x(X1wire[7:0]),.data4x(R1wire),.sel(MemIn),.result(MemInwire)
+);
+
+adder_8bit 		R2_adder(
+	.in1(R2wire),.in2(Onewire),.out(R2Adderwire)
+);
+
+adder_8bit 		T0_adder(
+	.in1(X1wire[32:24]),.in2(X2wire[32:24]),.out(T0Adderwire)
+);
+
+adder_8bit 		T1_adder(
+	.in1(X1wire[23:16]),.in2(X2wire[23:16]),.out(T1Adderwire)
+);
+
+adder_8bit 		T2_adder(
+	.in1(X1wire[15:8]),.in2(X2wire[15:8]),.out(T2Adderwire)
+);
+
+adder_8bit 		T3_adder(
+	.in1(X1wire[7:0]),.in2(X2wire[7:0]),.out(T3Adderwire)
 );
 
 sExtend		SE4(.in(IR[7:4]),.out(SE4wire));
