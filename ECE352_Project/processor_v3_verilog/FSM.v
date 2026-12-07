@@ -138,19 +138,19 @@ IR2load // extra credit part
 				end
 				// c3_vadd: 	state = c4_vadd;	// cycle 3: VADD, select added elements NOT NEEDED because VoutSel is by default 0
 													// so it already has the added elements value on the wire
-				c3_vadd:	state = c4_vadd;	// cycle 3: VADD, load elements to T registerss
+				c3_vadd:	state = c4_vadd;	// cycle 3: VADD, load elements to T registers
 				c4_vadd: 	state = c1;			// cycle 4: VADD, write to VRF, then go back to fetch
-				c3_fetch2: begin 				// second decode for vector instructions and MOVI
-					if (instr[3:0] == 4'b1110)      state = c4_load;   // MOVI: imm8 is in MDR, reuse load to write to RF using data in MDR
+				c3_fetch2: begin 				// second fetch (byte 2 of IR), decode for vector instructions and MOVI
+					if (instr[3:0] == 4'b1110)      state = c4_load;   // MOVI: imm8 is in MDR, reuse load to write to RF using data in MDR (same control signals)
 					else if (instr[7:6] == 2'b00)   state = c3_vload;  // VLOAD
 					else                            state = c4_vx;     // VSTORE / VADD / VMUL
 				end
-				c4_vx: begin
+				c4_vx: begin // these instructions need X1 and X2, load these in this cycle
 					if (instr[7:6] == 2'b01)        state = c3_vstore;
 					else if (instr[7:6] == 2'b10)   state = c3_vadd;
 					else                            state = c5_vmul;
 				end
-				c5_vmul: state = c4_vadd;       // reuse cycle 4 of VADD to write result to VRF
+				c5_vmul: state = c4_vadd;       // reuse cycle 4 of VADD to write result to VRF (same control signals)
 							endcase
 						end
 					end
@@ -870,12 +870,12 @@ IR2load // extra credit part
 					IRload = 0;
 					IR2load = 1;       // byte 2 goes into IR2
 					R1Sel = 0;
-					MDRload = 1;       // byte 2 also goes into MDR (used by MOVI)
+					MDRload = 1;       // byte 2 also goes into MDR (used by MOVI, save a cycle)
 					R1Ld = 0;  
 					R2Ld = 0;  
 					R2Sel = 0;
 					ALU1 = 0;
-					ALU2 = 3'b001;	   // advance PC because of second byte
+					ALU2 = 3'b001;	   // advance PC because of reading second byte
 					ALUop = 3'b000;
 					ALUOutWrite = 0;  
 					RFWrite = 0;  

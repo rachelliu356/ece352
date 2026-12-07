@@ -9,7 +9,7 @@ z2
 cModel Technology
 Z0 dC:/Users/rache/OneDrive/Documents/ECE352/ECE352_Project/processor_v3_verilog
 vadder_8bit
-Z1 !s110 1796630312
+Z1 !s110 1796668051
 !i10b 1
 !s100 Ha4hA^[aof3kRGQSeR:z93
 Ib3of8P=9gDPH1zO1QfRPb1
@@ -23,14 +23,14 @@ Z3 OV;L;10.5b;63
 r1
 !s85 0
 31
-Z4 !s108 1796630312.000000
+Z4 !s108 1796668051.000000
 !s107 adder_8bit.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|adder_8bit.v|
 !i113 1
 Z5 o-vlog01compat -work work
 Z6 tCvgOpt 0
 vALU
-Z7 !s110 1796630311
+Z7 !s110 1796668050
 !i10b 1
 !s100 iaU79UW^_[P^VJamSBHEO3
 I@1hcEM6<h^UC1_XiP>;en0
@@ -44,7 +44,7 @@ R3
 r1
 !s85 0
 31
-Z9 !s108 1796630311.000000
+Z9 !s108 1796668050.000000
 !s107 ALU.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|ALU.v|
 !i113 1
@@ -74,7 +74,7 @@ R5
 R6
 nchoose@h@e@xs
 vDataMemory
-Z16 !s110 1796630310
+R7
 !i10b 1
 !s100 NVEkSFXAmHmRlZ1G]g;:F3
 I@UkoGb<6zzQH4TlWP@AC41
@@ -83,12 +83,12 @@ R0
 R8
 8DataMemory.v
 FDataMemory.v
-Z17 L0 39
+Z16 L0 39
 R3
 r1
 !s85 0
 31
-Z18 !s108 1796630310.000000
+R9
 !s107 DataMemory.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|DataMemory.v|
 !i113 1
@@ -96,7 +96,7 @@ R5
 R6
 n@data@memory
 vDualMem
-R16
+R7
 !i10b 1
 !s100 6RcA0izhdUlj=8C7m=9QV1
 Ica63W<8R<__GEImfMliNk1
@@ -105,12 +105,12 @@ R0
 R8
 8DualMem.v
 FDualMem.v
-R17
+R16
 R3
 r1
 !s85 0
 31
-R18
+R9
 !s107 DualMem.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|DualMem.v|
 !i113 1
@@ -118,21 +118,21 @@ R5
 R6
 n@dual@mem
 vFSM
-R7
+R1
 !i10b 1
 !s100 M_H@Y[9BJn]VfOO8nkae:0
 IG3b^R2W?TbUAP=I<Z=83a3
 R2
 R0
-w1796630229
+w1796667622
 8FSM.v
 FFSM.v
-Z19 L0 20
+Z17 L0 20
 R3
 r1
 !s85 0
 31
-R9
+R4
 !s107 FSM.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|FSM.v|
 !i113 1
@@ -184,7 +184,7 @@ R5
 R6
 n@h@e@xs
 vmemory
-R16
+R7
 !i10b 1
 !s100 o;c;NTe;eW0D82@o;_No:3
 IX]5Je1n4ieSoZALojQc>G0
@@ -193,12 +193,12 @@ R0
 R8
 8memory.v
 Fmemory.v
-R19
+R17
 R3
 r1
 !s85 0
 31
-R18
+R9
 !s107 memory.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|memory.v|
 !i113 1
@@ -226,7 +226,7 @@ R4
 R5
 R6
 vmulticycle
-R16
+R7
 !i10b 1
 !s100 T4QIdjDf=Kzc:O]C6mmM32
 IXE8XO`UaAQA3Q?FHz>g3a2
@@ -240,14 +240,14 @@ R3
 r1
 !s85 0
 31
-R18
+R9
 !s107 multicycle.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|multicycle.v|
 !i113 1
 R5
 R6
 vmulticycle_tb
-R7
+R1
 !i10b 1
 !s100 gMP1k<UnanOPaWboaDkm00
 IW?GGe:NkYB98MI<j6PAJz2
@@ -261,14 +261,14 @@ R3
 r1
 !s85 0
 31
-R9
+R4
 !s107 multicycle_tb.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|multicycle_tb.v|
 !i113 1
 R5
 R6
 vmux2to1_2bit
-R16
+R7
 !i10b 1
 !s100 Z66z64?`6Q5>]NPB]lc2>3
 I3c76ZiXK[5e_P:]^[JAGF2
@@ -282,14 +282,14 @@ R3
 r1
 !s85 0
 31
-R18
+R9
 !s107 mux2to1_2bit.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|mux2to1_2bit.v|
 !i113 1
 R5
 R6
 vmux2to1_8bit
-R16
+R7
 !i10b 1
 !s100 BZg1:jJh9<O:md=c5ND<53
 I5lh?Ui4MSJ<`j5Eno2EIG2
@@ -303,14 +303,14 @@ R3
 r1
 !s85 0
 31
-R18
+R9
 !s107 mux2to1_8bit.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|mux2to1_8bit.v|
 !i113 1
 R5
 R6
 vmux5to1_8bit
-R16
+R7
 !i10b 1
 !s100 3`nhCTm^G63GCg447DAJ83
 IYCZYj7005Z[DKR>;PnQ[A1
@@ -324,14 +324,14 @@ R3
 r1
 !s85 0
 31
-R18
+R9
 !s107 mux5to1_8bit.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|mux5to1_8bit.v|
 !i113 1
 R5
 R6
 vregister_4x8bit
-R7
+R1
 !i10b 1
 !s100 j@GkIDI3b3il[N;QKgjEX1
 Ij?2;M[^z@gKXPdR7Q_1?82
@@ -345,7 +345,7 @@ R3
 r1
 !s85 0
 31
-R9
+R4
 !s107 register_4x8bit.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|register_4x8bit.v|
 !i113 1
@@ -402,22 +402,22 @@ IzN:X:12YNbB[Ch:aa`I;O1
 R2
 R0
 R8
-Z20 8extend.v
-Z21 Fextend.v
+Z18 8extend.v
+Z19 Fextend.v
 L0 38
 R3
 r1
 !s85 0
 31
 R9
-Z22 !s107 extend.v|
-Z23 !s90 -reportprogress|300|-vlog01compat|-work|work|extend.v|
+Z20 !s107 extend.v|
+Z21 !s90 -reportprogress|300|-vlog01compat|-work|work|extend.v|
 !i113 1
 R5
 R6
 ns@extend
 vVRF
-R7
+R1
 !i10b 1
 !s100 hmV=CDaSRQmh:JTRcc?HN2
 IUCBGdMW:V5SNO5@2N1U<b3
@@ -431,7 +431,7 @@ R3
 r1
 !s85 0
 31
-R9
+R4
 !s107 VRF.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|VRF.v|
 !i113 1
@@ -446,16 +446,16 @@ ICV6P5n`2cBac_a_`O3@9T0
 R2
 R0
 R8
-R20
-R21
+R18
+R19
 R13
 R3
 r1
 !s85 0
 31
 R9
-R22
-R23
+R20
+R21
 !i113 1
 R5
 R6
