@@ -9,7 +9,7 @@ z2
 cModel Technology
 Z0 dC:/Users/rache/OneDrive/Documents/ECE352/ECE352_Project/processor_v3_verilog
 vadder_8bit
-Z1 !s110 1796623559
+Z1 !s110 1796630312
 !i10b 1
 !s100 Ha4hA^[aof3kRGQSeR:z93
 Ib3of8P=9gDPH1zO1QfRPb1
@@ -23,14 +23,14 @@ Z3 OV;L;10.5b;63
 r1
 !s85 0
 31
-Z4 !s108 1796623559.000000
+Z4 !s108 1796630312.000000
 !s107 adder_8bit.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|adder_8bit.v|
 !i113 1
 Z5 o-vlog01compat -work work
 Z6 tCvgOpt 0
 vALU
-Z7 !s110 1796623558
+Z7 !s110 1796630311
 !i10b 1
 !s100 iaU79UW^_[P^VJamSBHEO3
 I@1hcEM6<h^UC1_XiP>;en0
@@ -44,7 +44,7 @@ R3
 r1
 !s85 0
 31
-Z9 !s108 1796623558.000000
+Z9 !s108 1796630311.000000
 !s107 ALU.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|ALU.v|
 !i113 1
@@ -52,7 +52,7 @@ R5
 R6
 n@a@l@u
 vchooseHEXs
-R1
+R7
 !i10b 1
 !s100 3d3`[FLzXR2G1]G]ijH=23
 IKUKY<>:MDeAneP^lI?GbI3
@@ -66,7 +66,7 @@ R3
 r1
 !s85 0
 31
-R4
+R9
 Z14 !s107 HEX.v|
 Z15 !s90 -reportprogress|300|-vlog01compat|-work|work|HEX.v|
 !i113 1
@@ -74,7 +74,7 @@ R5
 R6
 nchoose@h@e@xs
 vDataMemory
-R7
+Z16 !s110 1796630310
 !i10b 1
 !s100 NVEkSFXAmHmRlZ1G]g;:F3
 I@UkoGb<6zzQH4TlWP@AC41
@@ -83,12 +83,12 @@ R0
 R8
 8DataMemory.v
 FDataMemory.v
-Z16 L0 39
+Z17 L0 39
 R3
 r1
 !s85 0
 31
-R9
+Z18 !s108 1796630310.000000
 !s107 DataMemory.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|DataMemory.v|
 !i113 1
@@ -96,7 +96,7 @@ R5
 R6
 n@data@memory
 vDualMem
-R7
+R16
 !i10b 1
 !s100 6RcA0izhdUlj=8C7m=9QV1
 Ica63W<8R<__GEImfMliNk1
@@ -105,12 +105,12 @@ R0
 R8
 8DualMem.v
 FDualMem.v
-R16
+R17
 R3
 r1
 !s85 0
 31
-R9
+R18
 !s107 DualMem.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|DualMem.v|
 !i113 1
@@ -118,21 +118,21 @@ R5
 R6
 n@dual@mem
 vFSM
-R1
+R7
 !i10b 1
-!s100 BR^BDAGcBoLX6XQo?75L31
-I[mEkm^TmHcfgH21;W?Vhe2
+!s100 M_H@Y[9BJn]VfOO8nkae:0
+IG3b^R2W?TbUAP=I<Z=83a3
 R2
 R0
-w1796623417
+w1796630229
 8FSM.v
 FFSM.v
-Z17 L0 20
+Z19 L0 20
 R3
 r1
 !s85 0
 31
-R4
+R9
 !s107 FSM.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|FSM.v|
 !i113 1
@@ -140,7 +140,7 @@ R5
 R6
 n@f@s@m
 vHEX
-R1
+R7
 !i10b 1
 !s100 T[9j0ZX58Z;KNV5`B[7663
 IzzFQJmQL_nYf7@5l4;K4m2
@@ -154,7 +154,7 @@ R3
 r1
 !s85 0
 31
-R4
+R9
 R14
 R15
 !i113 1
@@ -162,7 +162,7 @@ R5
 R6
 n@h@e@x
 vHEXs
-R1
+R7
 !i10b 1
 !s100 loi=Q0CMIiJFKRefA>L7l1
 I9:YX4DYAV`<Jm0Vd:S<G`3
@@ -176,7 +176,7 @@ R3
 r1
 !s85 0
 31
-R4
+R9
 R14
 R15
 !i113 1
@@ -184,7 +184,7 @@ R5
 R6
 n@h@e@xs
 vmemory
-R7
+R16
 !i10b 1
 !s100 o;c;NTe;eW0D82@o;_No:3
 IX]5Je1n4ieSoZALojQc>G0
@@ -193,25 +193,46 @@ R0
 R8
 8memory.v
 Fmemory.v
-R17
+R19
 R3
 r1
 !s85 0
 31
-R9
+R18
 !s107 memory.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|memory.v|
 !i113 1
 R5
 R6
-vmulticycle
-R7
+vmult_8bit
+R1
 !i10b 1
-!s100 `4J62dY];GQjIXTzP<BcB3
-I_5B2di][3B<6C03bfOSXX0
+!s100 <bRYH:z^Rl8iSR4bh`^W[1
+IKMH[lE1?3ij5VS5h_Q:Ff1
 R2
 R0
-w1796623267
+w1796629356
+8multiplier_8bit.v
+Fmultiplier_8bit.v
+L0 1
+R3
+r1
+!s85 0
+31
+R4
+!s107 multiplier_8bit.v|
+!s90 -reportprogress|300|-vlog01compat|-work|work|multiplier_8bit.v|
+!i113 1
+R5
+R6
+vmulticycle
+R16
+!i10b 1
+!s100 T4QIdjDf=Kzc:O]C6mmM32
+IXE8XO`UaAQA3Q?FHz>g3a2
+R2
+R0
+w1796630301
 8multicycle.v
 Fmulticycle.v
 L0 27
@@ -219,14 +240,14 @@ R3
 r1
 !s85 0
 31
-R9
+R18
 !s107 multicycle.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|multicycle.v|
 !i113 1
 R5
 R6
 vmulticycle_tb
-R1
+R7
 !i10b 1
 !s100 gMP1k<UnanOPaWboaDkm00
 IW?GGe:NkYB98MI<j6PAJz2
@@ -240,14 +261,14 @@ R3
 r1
 !s85 0
 31
-R4
+R9
 !s107 multicycle_tb.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|multicycle_tb.v|
 !i113 1
 R5
 R6
 vmux2to1_2bit
-R7
+R16
 !i10b 1
 !s100 Z66z64?`6Q5>]NPB]lc2>3
 I3c76ZiXK[5e_P:]^[JAGF2
@@ -261,14 +282,14 @@ R3
 r1
 !s85 0
 31
-R9
+R18
 !s107 mux2to1_2bit.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|mux2to1_2bit.v|
 !i113 1
 R5
 R6
 vmux2to1_8bit
-R7
+R16
 !i10b 1
 !s100 BZg1:jJh9<O:md=c5ND<53
 I5lh?Ui4MSJ<`j5Eno2EIG2
@@ -282,14 +303,14 @@ R3
 r1
 !s85 0
 31
-R9
+R18
 !s107 mux2to1_8bit.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|mux2to1_8bit.v|
 !i113 1
 R5
 R6
 vmux5to1_8bit
-R7
+R16
 !i10b 1
 !s100 3`nhCTm^G63GCg447DAJ83
 IYCZYj7005Z[DKR>;PnQ[A1
@@ -303,14 +324,14 @@ R3
 r1
 !s85 0
 31
-R9
+R18
 !s107 mux5to1_8bit.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|mux5to1_8bit.v|
 !i113 1
 R5
 R6
 vregister_4x8bit
-R1
+R7
 !i10b 1
 !s100 j@GkIDI3b3il[N;QKgjEX1
 Ij?2;M[^z@gKXPdR7Q_1?82
@@ -324,7 +345,7 @@ R3
 r1
 !s85 0
 31
-R4
+R9
 !s107 register_4x8bit.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|register_4x8bit.v|
 !i113 1
@@ -352,7 +373,7 @@ R9
 R5
 R6
 vRF
-R1
+R7
 !i10b 1
 !s100 VLJ=1GVVXUlHGASi><d=h0
 I2boASg[[NTkXfC_MVk?AC2
@@ -366,7 +387,7 @@ R3
 r1
 !s85 0
 31
-R4
+R9
 !s107 RF.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|RF.v|
 !i113 1
@@ -374,35 +395,35 @@ R5
 R6
 n@r@f
 vsExtend
-R1
+R7
 !i10b 1
 !s100 =PGKH9^D[MSdM1`?_g0hS3
 IzN:X:12YNbB[Ch:aa`I;O1
 R2
 R0
 R8
-Z18 8extend.v
-Z19 Fextend.v
+Z20 8extend.v
+Z21 Fextend.v
 L0 38
 R3
 r1
 !s85 0
 31
-R4
-Z20 !s107 extend.v|
-Z21 !s90 -reportprogress|300|-vlog01compat|-work|work|extend.v|
+R9
+Z22 !s107 extend.v|
+Z23 !s90 -reportprogress|300|-vlog01compat|-work|work|extend.v|
 !i113 1
 R5
 R6
 ns@extend
 vVRF
-R1
+R7
 !i10b 1
-!s100 c6Yd=?1Eb0B[:X95oi[Zj1
-I3cTFKoWa]SaEme9f2<bIS1
+!s100 hmV=CDaSRQmh:JTRcc?HN2
+IUCBGdMW:V5SNO5@2N1U<b3
 R2
 R0
-w1795913505
+w1796629924
 8VRF.v
 FVRF.v
 L0 1
@@ -410,7 +431,7 @@ R3
 r1
 !s85 0
 31
-R4
+R9
 !s107 VRF.v|
 !s90 -reportprogress|300|-vlog01compat|-work|work|VRF.v|
 !i113 1
@@ -418,23 +439,23 @@ R5
 R6
 n@v@r@f
 vzExtend
-R1
+R7
 !i10b 1
 !s100 bJVaS13jhmVTOk>Of=dAZ1
 ICV6P5n`2cBac_a_`O3@9T0
 R2
 R0
 R8
-R18
-R19
+R20
+R21
 R13
 R3
 r1
 !s85 0
 31
-R4
-R20
-R21
+R9
+R22
+R23
 !i113 1
 R5
 R6

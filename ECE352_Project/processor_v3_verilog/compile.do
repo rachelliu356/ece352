@@ -17,4 +17,4 @@ vlog -vlog01compat -work work multicycle_tb.v
 vlog -vlog01compat -work work VRF.v
 vlog -vlog01compat -work work register_4x8bit.v
 vlog -vlog01compat -work work adder_8bit.v
-
+vlog -vlog01compat -work work multiplier_8bit.v

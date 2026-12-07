@@ -55,12 +55,13 @@ reg  	[15:0] perf_counter; // 16 bit performance counter register
 // wires for VRF block
 wire  	VRFWrite;
 wire  	[31:0] VRFout1wire, VRFout2wire;
-wire	[31:0] vreg0, vreg1, vreg2, vreg3, VRegwire;
+wire	[31:0] vreg0, vreg1, vreg2, vreg3, vreg4, vreg5, vreg6, vreg7, vreg8, vreg9, vreg10, vreg11, vreg12, vreg13, vreg14, vreg15, VRegwire;
 // wires for X1 and X2
 wire 	X1Load, X2Load;
 wire 	[31:0] X1wire, X2wire;
 // wires for T0 - T3
-wire  	VoutSel, T0Ld, T1Ld, T2Ld, T3Ld;
+wire  	[1:0] VoutSel; // change to 2 bit for multiply instruction  
+wire  	T0Ld, T1Ld, T2Ld, T3Ld;
 wire  	[7:0] T0wire, T1wire, T2wire, T3wire;
 wire   	[7:0] T0Adderwire, T1Adderwire, T2Adderwire, T3Adderwire;
 // wire  	[31:0] VRegwire;
@@ -70,6 +71,10 @@ wire  	[2:0] MemIn;
 // wires for modifying R2
 wire  	R2Sel;
 wire  	[7:0]  Onewire, R2Muxwire, R2Adderwire;
+// for extra credit part
+wire 	IR2load;
+wire 	[7:0] IR2;
+wire 	[7:0] T0Mulwire, T1Mulwire, T2Mulwire, T3Mulwire;
 
 
 // ------------------------ Input Assignment ------------------------ //
@@ -114,7 +119,8 @@ FSM		Control(
 	.FlagWrite(FlagWrite),.ALU2(ALU2),.ALUop(ALUOp), 
 	.reset_counter_flag(reset_counter_flag), .stop_counter_flag(stop_counter_flag), // set stop and reset counter flags from control FSM outputs
 	.MemIn(MemIn),.VRFWrite(VRFWrite),.X1Load(X1Load),.X2Load(X2Load), // set control signals from FSM outputs
-	.VoutSel(VoutSel),.T0Ld(T0Ld),.T1Ld(T1Ld),.T2Ld(T2Ld),.T3Ld(T3Ld)
+	.VoutSel(VoutSel),.T0Ld(T0Ld),.T1Ld(T1Ld),.T2Ld(T2Ld),.T3Ld(T3Ld),
+	.IR2load(IR2load)
 );
 
 memory	DataMem(
@@ -136,14 +142,20 @@ RF		RF_block(
 
 VRF		VRF_block(
 	.clock(clock),.reset(reset),.VRFWrite(VRFWrite),
-	.vdataw(VRegwire),.vreg1(IR[7:6]),.vreg2(IR[5:4]),
-	.vregw(IR[7:6]),.vdata1(VRFout1wire),.vdata2(VRFout2wire),
-	.v0(vreg0),.v1(vreg1),.v2(vreg2),.v3(vreg3)
+	.vdataw(VRegwire),.vreg1(IR2[7:4]),.vreg2(IR2[3:0]),.vregw(IR2[7:4]),//.vreg1(IR[7:6]),.vreg2(IR[5:4]),.vregw(IR[7:6]), change for extra credit change
+	.vdata1(VRFout1wire),.vdata2(VRFout2wire),
+	.v0(vreg0),.v1(vreg1),.v2(vreg2),.v3(vreg3),.v4(vreg4),.v5(vreg5),.v6(vreg6),.v7(vreg7),.v8(vreg8),.v9(vreg9),
+	.v10(vreg10),.v11(vreg11),.v12(vreg12),.v13(vreg13),.v14(vreg14),.v15(vreg15)
 );
 
 register_8bit	IR_reg(
 	.clock(clock),.aclr(reset),.enable(IRLoad),
 	.data(MEMwire),.q(IR)
+);
+
+register_8bit 	IR2_reg(
+	.clock(clock),.aclr(reset),.enable(IR2load),
+	.data(MEMwire),.q(IR2)
 );
 
 register_8bit	MDR_reg(
@@ -221,24 +233,28 @@ mux2to1_8bit 		ALU1_mux(
 	.sel(ALU1),.result(ALU1wire)
 );
 
-mux2to1_8bit 		T0_mux(
-	.data0x(T0Adderwire),.data1x(MEMwire),
-	.sel(VoutSel),.result(T0wire)
+mux5to1_8bit 		T0_mux(
+	.data0x(T0Adderwire),.data1x(MEMwire),.data2x(T0Mulwire),
+	.data3x(8'b0),.data4x(8'b0), // reuse 5 to 1 mux instead of making a 3 to 1 because i am lazy
+	.sel({1'b0,VoutSel}),.result(T0wire)
 );
 
-mux2to1_8bit 		T1_mux(
-	.data0x(T1Adderwire),.data1x(MEMwire),
-	.sel(VoutSel),.result(T1wire)
+mux5to1_8bit 		T1_mux(
+	.data0x(T1Adderwire),.data1x(MEMwire),.data2x(T1Mulwire),
+	.data3x(8'b0),.data4x(8'b0), // reuse 5 to 1 mux instead of making a 3 to 1 because i am lazy
+	.sel({1'b0,VoutSel}),.result(T1wire)
 );
 
-mux2to1_8bit 		T2_mux(
-	.data0x(T2Adderwire),.data1x(MEMwire),
-	.sel(VoutSel),.result(T2wire)
+mux5to1_8bit 		T2_mux(
+	.data0x(T2Adderwire),.data1x(MEMwire),.data2x(T2Mulwire),
+	.data3x(8'b0),.data4x(8'b0), // reuse 5 to 1 mux instead of making a 3 to 1 because i am lazy
+	.sel({1'b0,VoutSel}),.result(T2wire)
 );
 
-mux2to1_8bit 		T3_mux(
-	.data0x(T3Adderwire),.data1x(MEMwire),
-	.sel(VoutSel),.result(T3wire)
+mux5to1_8bit 		T3_mux(
+	.data0x(T3Adderwire),.data1x(MEMwire),.data2x(T3Mulwire),
+	.data3x(8'b0),.data4x(8'b0), // reuse 5 to 1 mux instead of making a 3 to 1 because i am lazy
+	.sel({1'b0,VoutSel}),.result(T3wire)
 );
 
 mux2to1_8bit 		R2_mux(
@@ -275,6 +291,20 @@ adder_8bit 		T2_adder(
 adder_8bit 		T3_adder(
 	.in1(X1wire[7:0]),.in2(X2wire[7:0]),.out(T3Adderwire)
 );
+
+mult_8bit 		T0_mult( // multipliers
+	.in1(X1wire[31:24]),.in2(X2wire[31:24]),.out(T0Mulwire)
+	);
+
+mult_8bit 		T1_mult(
+	.in1(X1wire[23:16]),.in2(X2wire[23:16]),.out(T1Mulwire)
+	);
+mult_8bit 		T2_mult(
+	.in1(X1wire[15:8]), .in2(X2wire[15:8]), .out(T2Mulwire)
+	);
+mult_8bit 		T3_mult(
+	.in1(X1wire[7:0]),  .in2(X2wire[7:0]),  .out(T3Mulwire)
+	);
 
 sExtend		SE4(.in(IR[7:4]),.out(SE4wire));
 zExtend		ZE3(.in(IR[5:3]),.out(ZE3wire));

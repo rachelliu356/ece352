@@ -27,7 +27,8 @@ R1Ld, R2Ld, R2Sel, ALU1, ALU2, ALUop, // update signals for R2 modification
 ALUOutWrite, RFWrite, RegIn, FlagWrite,//, state
 reset_counter_flag, stop_counter_flag,
 MemIn, VRFWrite, X1Load, X2Load, VoutSel,
-T0Ld, T1Ld, T2Ld, T3Ld
+T0Ld, T1Ld, T2Ld, T3Ld,
+IR2load // extra credit part
 );
 	input	[7:0] instr;
 	input	N, Z;
@@ -36,8 +37,10 @@ T0Ld, T1Ld, T2Ld, T3Ld
 	output	R1Ld, R2Ld, R2Sel, ALU1, ALUOutWrite, RFWrite, RegIn, FlagWrite; // update signals for R2 modification
 	output	[2:0] ALU2, ALUop;
 	output	reset_counter_flag, stop_counter_flag; // add reset and stop counter flags as control FSM outputs
-	output	VRFWrite, X1Load, X2Load, VoutSel, T0Ld, T1Ld, T2Ld, T3Ld; // add signals for vector extension as control FSM outputs
+	output	VRFWrite, X1Load, X2Load, T0Ld, T1Ld, T2Ld, T3Ld; // add signals for vector extension as control FSM outputs
 	output 	[2:0] MemIn;
+	output IR2load;
+	output [1:0] VoutSel;
 	//output	[3:0] state;
 	
 	reg [4:0]	state; // 5 bit state to support c3_nop
@@ -46,8 +49,10 @@ T0Ld, T1Ld, T2Ld, T3Ld
 	reg	[2:0] ALU2, ALUop;
 	reg	reset_counter_flag, stop_counter_flag; // add reset and stop counter flags as registers (assigned in always block)
 	reg [2:0] t_index; // for keeping track of which T register we are loading/storing
-	reg	VRFWrite, X1Load, X2Load, VoutSel, T0Ld, T1Ld, T2Ld, T3Ld; // add vector extension signals as registers
+	reg	VRFWrite, X1Load, X2Load, T0Ld, T1Ld, T2Ld, T3Ld; // add vector extension signals as registers
 	reg [2:0] MemIn;
+	reg IR2load;
+	reg [1:0] VoutSel;
 	
 	
 	// state constants (note: asn = add/sub/nand, asnsh = add/sub/nand/shift)
@@ -57,7 +62,8 @@ T0Ld, T1Ld, T2Ld, T3Ld
 					c3_store = 11, c3_bpz = 12, c3_bz = 13, c3_bnz = 14, c3_stop = 15, c3_nop = 16,
 					c3_vload = 17, c4_vload = 18,
 					c3_vstore = 19,
-					c3_vadd = 20, c4_vadd = 21, c5_vadd = 22;
+					c3_vadd = 20, c4_vadd = 21, c5_vadd = 22,
+					c3_fetch2 = 23, c4_vx = 24, c5_vmul = 25;
 	
 	// determines the next state based upon the current state; supports
 	// asynchronous reset
@@ -85,9 +91,10 @@ T0Ld, T1Ld, T2Ld, T3Ld
 								else if( instr[3:0] == 4'b1101 ) state = c3_bpz;
 								else if( instr[3:0] == 4'b0101 ) state = c3_bz;
 								else if( instr[3:0] == 4'b1001 ) state = c3_bnz;
-								else if( instr[3:0] == 4'b1010 ) state = c3_vload;
-								else if( instr[3:0] == 4'b1100 ) state = c3_vstore;
-								else if( instr[3:0] == 4'b1110 ) state = c3_vadd;
+								// else if( instr[3:0] == 4'b1010 ) state = c3_vload;
+								// else if( instr[3:0] == 4'b1100 ) state = c3_vstore;
+								// else if( instr[3:0] == 4'b1110 ) state = c3_vadd;
+								else if( instr[3:0] == 4'b1010 | instr[3:0] == 4'b1110 ) state = c3_fetch2; // vector ops and MOVI
 								else if( instr == 8'b00000001 ) begin
 									state = c3_stop; // stop opcode: 00000001
 									stop_counter_flag <= 1'b1; // stop counter in instruction decode stage when stop detected
@@ -133,13 +140,25 @@ T0Ld, T1Ld, T2Ld, T3Ld
 													// so it already has the added elements value on the wire
 				c3_vadd:	state = c4_vadd;	// cycle 3: VADD, load elements to T registerss
 				c4_vadd: 	state = c1;			// cycle 4: VADD, write to VRF, then go back to fetch
-			endcase
-		end
-	end
+				c3_fetch2: begin 				// second decode for vector instructions and MOVI
+					if (instr[3:0] == 4'b1110)      state = c4_load;   // MOVI: imm8 is in MDR, reuse load to write to RF using data in MDR
+					else if (instr[7:6] == 2'b00)   state = c3_vload;  // VLOAD
+					else                            state = c4_vx;     // VSTORE / VADD / VMUL
+				end
+				c4_vx: begin
+					if (instr[7:6] == 2'b01)        state = c3_vstore;
+					else if (instr[7:6] == 2'b10)   state = c3_vadd;
+					else                            state = c5_vmul;
+				end
+				c5_vmul: state = c4_vadd;       // reuse cycle 4 of VADD to write result to VRF
+							endcase
+						end
+					end
 
 	// sets the control sequences based upon the current state and instruction
 	always @(*)
 	begin
+		IR2load = 0;
 		case (state)
 			reset_s:	//control = 19'b0000000000000000000;
 				begin
@@ -220,8 +239,8 @@ T0Ld, T1Ld, T2Ld, T3Ld
 					FlagWrite = 0;
 					MemIn = 3'b0;
 					VRFWrite = 0;
-					X1Load = 1; // load X1 and X2 in case we need, like how we load R1 and R2
-					X2Load = 1;
+					X1Load = 0; // load X1 and X2 in case we need, like how we load R1 and R2 // change back to 0 for extra credit part
+					X2Load = 0;
 					VoutSel = 0;
 					T0Ld = 0;
 					T1Ld = 0;
@@ -841,6 +860,96 @@ T0Ld, T1Ld, T2Ld, T3Ld
 					T1Ld = 0;
 					T2Ld = 0;
 					T3Ld = 0;
+				end
+			c3_fetch2:
+				begin
+					PCwrite = 1;
+					AddrSel = 1;
+					MemRead = 1;
+					MemWrite = 0;
+					IRload = 0;
+					IR2load = 1;       // byte 2 goes into IR2
+					R1Sel = 0;
+					MDRload = 1;       // byte 2 also goes into MDR (used by MOVI)
+					R1Ld = 0;  
+					R2Ld = 0;  
+					R2Sel = 0;
+					ALU1 = 0;
+					ALU2 = 3'b001;	   // advance PC because of second byte
+					ALUop = 3'b000;
+					ALUOutWrite = 0;  
+					RFWrite = 0;  
+					RegIn = 0;  
+					FlagWrite = 0;
+					MemIn = 3'b0;  
+					VRFWrite = 0;  
+					X1Load = 0;  
+					X2Load = 0;
+					VoutSel = 0;
+					T0Ld = 0;  
+					T1Ld = 0;  
+					T2Ld = 0;  
+					T3Ld = 0;
+				end
+			c4_vx:
+				begin
+					PCwrite = 0;
+					AddrSel = 0;
+					MemRead = 0;
+					MemWrite = 0;
+					IRload = 0;
+					IR2load = 0;
+					R1Sel = 0;
+					MDRload = 0;
+					R1Ld = 0;
+					R2Ld = 0;
+					R2Sel = 0;
+					ALU1 = 0;
+					ALU2 = 3'b000;
+					ALUop = 3'b000;
+					ALUOutWrite = 0;
+					RFWrite = 0;
+					RegIn = 0;
+					FlagWrite = 0;
+					MemIn = 3'b0;
+					VRFWrite = 0;
+					X1Load = 1; // load X1 in case we need
+					X2Load = 1; // load X2 in case we need
+					VoutSel = 0;
+					T0Ld = 0;
+					T1Ld = 0;
+					T2Ld = 0;
+					T3Ld = 0;
+				end
+			c5_vmul:
+				begin
+					PCwrite = 0;
+					AddrSel = 0;
+					MemRead = 0;
+					MemWrite = 0;
+					IRload = 0;
+					IR2load = 0;
+					R1Sel = 0;
+					MDRload = 0;
+					R1Ld = 0;
+					R2Ld = 0;
+					R2Sel = 0;
+					ALU1 = 0;
+					ALU2 = 3'b000;
+					ALUop = 3'b000;
+					ALUOutWrite = 0;
+					RFWrite = 0;
+					RegIn = 0;
+					FlagWrite = 0;
+					MemIn = 3'b0;
+					VRFWrite = 0;
+					X1Load = 0; 
+					X2Load = 0; 
+					VoutSel = 2'b10; // select multiplier output for multiplied
+					T0Ld = 1; // load values to T registers
+					T1Ld = 1;
+					T2Ld = 1;
+					T3Ld = 1;
 				end
 			default:	//control = 19'b0000000000000000000;
 				begin
