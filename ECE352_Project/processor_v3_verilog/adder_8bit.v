@@ -1,4 +1,4 @@
-module adder_8bit (in1, in2, out, ALUOp, N, Z);
+module adder_8bit (in1, in2, out);
 
 // ------------------------ PORT declaration ------------------------ //
 input [7:0] in1, in2;

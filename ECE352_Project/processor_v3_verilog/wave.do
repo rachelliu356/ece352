@@ -30,6 +30,16 @@ add wave -noupdate -radix hexadecimal /multicycle_tb/DUT/RF_block/k1
 add wave -noupdate -radix hexadecimal /multicycle_tb/DUT/RF_block/k2
 add wave -noupdate -radix hexadecimal /multicycle_tb/DUT/RF_block/k3
 add wave -noupdate -radix hexadecimal /multicycle_tb/DUT/Control/state
+
+add wave -noupdate -radix hexadecimal /multicycle_tb/DUT/X1wire 
+add wave -noupdate -radix hexadecimal /multicycle_tb/DUT/X2wire 
+add wave -noupdate -radix hexadecimal /multicycle_tb/DUT/VRF_block/v0
+add wave -noupdate -radix hexadecimal /multicycle_tb/DUT/VRF_block/v1
+add wave -noupdate -radix hexadecimal /multicycle_tb/DUT/VRF_block/v2
+add wave -noupdate -radix hexadecimal /multicycle_tb/DUT/VRF_block/v3
+add wave -noupdate -radix hexadecimal /multicycle_tb/DUT/R2wire 
+add wave -noupdate -radix hexadecimal /multicycle_tb/DUT/Control/t_index 
+
 TreeUpdate [SetDefaultTree]
 WaveRestoreCursors {{Cursor 1} {822674 ps} 0}
 quietly wave cursor active 1

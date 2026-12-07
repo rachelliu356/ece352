@@ -23,25 +23,31 @@ reset, instr, clock,
 N, Z,
 PCwrite, AddrSel, MemRead,
 MemWrite, IRload, R1Sel, MDRload,
-R1R2Load, ALU1, ALU2, ALUop,
+R1Ld, R2Ld, R2Sel, ALU1, ALU2, ALUop, // update signals for R2 modification
 ALUOutWrite, RFWrite, RegIn, FlagWrite,//, state
-reset_counter_flag, stop_counter_flag
+reset_counter_flag, stop_counter_flag,
+MemIn, VRFWrite, X1Load, X2Load, VoutSel,
+T0Ld, T1Ld, T2Ld, T3Ld
 );
 	input	[7:0] instr;
 	input	N, Z;
 	input	reset, clock;
 	output	PCwrite, AddrSel, MemRead, MemWrite, IRload, R1Sel, MDRload;
-	output	R1R2Load, ALU1, ALUOutWrite, RFWrite, RegIn, FlagWrite;
+	output	R1Ld, R2Ld, R2Sel, ALU1, ALUOutWrite, RFWrite, RegIn, FlagWrite; // update signals for R2 modification
 	output	[2:0] ALU2, ALUop;
 	output	reset_counter_flag, stop_counter_flag; // add reset and stop counter flags as control FSM outputs
+	output	VRFWrite, X1Load, X2Load, VoutSel, T0Ld, T1Ld, T2Ld, T3Ld; // add signals for vector extension as control FSM outputs
+	output 	[2:0] MemIn;
 	//output	[3:0] state;
 	
 	reg [4:0]	state; // 5 bit state to support c3_nop
 	reg	PCwrite, AddrSel, MemRead, MemWrite, IRload, R1Sel, MDRload;
-	reg	R1R2Load, ALU1, ALUOutWrite, RFWrite, RegIn, FlagWrite;
+	reg	R1Ld, R2Ld, R2Sel, ALU1, ALUOutWrite, RFWrite, RegIn, FlagWrite; // update for R2 modificaiton
 	reg	[2:0] ALU2, ALUop;
 	reg	reset_counter_flag, stop_counter_flag; // add reset and stop counter flags as registers (assigned in always block)
 	reg [2:0] t_index; // for keeping track of which T register we are loading/storing
+	reg	VRFWrite, X1Load, X2Load, VoutSel, T0Ld, T1Ld, T2Ld, T3Ld; // add vector extension signals as registers
+	reg [2:0] MemIn;
 	
 	
 	// state constants (note: asn = add/sub/nand, asnsh = add/sub/nand/shift)
@@ -51,7 +57,7 @@ reset_counter_flag, stop_counter_flag
 					c3_store = 11, c3_bpz = 12, c3_bz = 13, c3_bnz = 14, c3_stop = 15, c3_nop = 16,
 					c3_vload = 17, c4_vload = 18,
 					c3_vstore = 19,
-					c3_vadd = 20, c4_vadd = 21, c5_vadd = 22,
+					c3_vadd = 20, c4_vadd = 21, c5_vadd = 22;
 	
 	// determines the next state based upon the current state; supports
 	// asynchronous reset
@@ -115,7 +121,7 @@ reset_counter_flag, stop_counter_flag
 						t_index <= t_index + 3'b1;
 				end
 				c4_vload: 	state = c1; 		// cycle 4: VLOAD, write to VRF, then go back to fetch
-				c3_vstore: begin				// cycle 3: VLOAD, stay in this state until all 4 T registers are loaded, then go back to fetch
+				c3_vstore: begin				// cycle 3: VSTORE, stay in this state until all 4 T registers are loaded, then go back to fetch
 					if (t_index == 3) begin
 						t_index <= 3'b0;
 						state = c1;
@@ -536,7 +542,7 @@ reset_counter_flag, stop_counter_flag
 					RFWrite = 0;
 					RegIn = 0;
 					FlagWrite = 0;
-					MemIn = 3'b0;
+					MemIn = 3'b100; // change this after vector extension change for MemIn
 					VRFWrite = 0;
 					X1Load = 0;
 					X2Load = 0;
